@@ -23,31 +23,33 @@
       touch-action: manipulation;
     }
 
-    /* 3D stage (cute: nhẹ hơn) */
+    /* 3D stage (apply to wrapper only) */
     #stage{
       position:fixed;
       inset:0;
-      perspective: 980px;
+      perspective: 900px;
       perspective-origin: 50% 45%;
       overflow:hidden;
     }
     #scene{
       position:absolute;
-      inset:-2%;
+      inset:0;
       transform-style: preserve-3d;
       will-change: transform;
-      transform: translateZ(0);
     }
 
+    /* IMPORTANT: canvases are NOT scaled by CSS anymore */
     canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
-    #bgNebula{ pointer-events:none; opacity:1; transform: translateZ(-220px) scale(1.28); }
-    #bgStars { pointer-events:none; opacity:1; transform: translateZ(-140px) scale(1.16); }
-    #sparkle { pointer-events:none; opacity:.92; transform: translateZ(-40px) scale(1.05); }
-    #pinkboard{ pointer-events:none; z-index:20; }
-    #layerText{ pointer-events:none; transform: translateZ(70px); z-index:25; }
-    #grain{ pointer-events:none; mix-blend-mode: overlay; opacity:.08; transform: translateZ(120px); z-index:40; }
+    #bgNebula{ z-index:0; pointer-events:none; opacity:1; }
+    #bgStars { z-index:1; pointer-events:none; opacity:1; }
+    #sparkle { z-index:2; pointer-events:none; opacity:.9; }
+    #centerGlow{ z-index:3; pointer-events:none; }
+    #pinkboard{ z-index:4; pointer-events:none; }
+    #layerText{ z-index:6; pointer-events:none; }
+    #grain{ z-index:8; pointer-events:none; mix-blend-mode: overlay; opacity:.08; }
+    #vignette{ z-index:9; pointer-events:none; position:absolute; inset:-2px; }
 
-    /* Cute overall soft glow */
+    /* Cute global glow */
     body::before{
       content:"";
       position:fixed; inset:0;
@@ -61,13 +63,12 @@
       opacity:.92;
     }
 
-    /* Center glow (cute: mềm, sáng) */
     #centerGlow{
       position:absolute;
       left:50%; top:50%;
       width:min(780px, 98vmin);
       height:min(780px, 98vmin);
-      transform: translate(-50%,-50%) translateZ(-30px);
+      transform: translate(-50%,-50%);
       border-radius:999px;
       background: radial-gradient(circle at 50% 45%,
         rgba(var(--core),.30),
@@ -77,31 +78,28 @@
       opacity:1;
       animation: glowPulse 3.4s ease-in-out infinite;
       will-change: transform, opacity;
-      z-index:10;
-      pointer-events:none;
     }
     @keyframes glowPulse{
-      0%{ opacity:.78; transform:translate(-50%,-50%) translateZ(-30px) scale(.985); }
-      50%{ opacity:1;   transform:translate(-50%,-50%) translateZ(-30px) scale(1.05); }
-      100%{ opacity:.78; transform:translate(-50%,-50%) translateZ(-30px) scale(.985); }
+      0%{ opacity:.78; transform:translate(-50%,-50%) scale(.985); }
+      50%{ opacity:1;   transform:translate(-50%,-50%) scale(1.05); }
+      100%{ opacity:.78; transform:translate(-50%,-50%) scale(.985); }
     }
 
-    /* Heart beat (cute: chậm + mềm) */
+    /* Heart beat (cute) */
     #pinkboard{
       position:absolute;
       top:50%; left:50%;
       width:100vw; height:100vh;
-      transform: translate(-50%,-50%) translateZ(40px);
-      display:block;
+      transform: translate(-50%,-50%);
       filter: drop-shadow(0 0 26px rgba(var(--core), .44))
               drop-shadow(0 0 88px rgba(var(--core), .18));
       animation: beat 1.75s cubic-bezier(.32,.02,.2,1) infinite;
       will-change: transform;
     }
     @keyframes beat{
-      0%  { transform:translate(-50%,-50%) translateZ(40px) scale(1); }
-      30% { transform:translate(-50%,-50%) translateZ(40px) scale(.90); }
-      100%{ transform:translate(-50%,-50%) translateZ(40px) scale(1); }
+      0%  { transform:translate(-50%,-50%) scale(1); }
+      30% { transform:translate(-50%,-50%) scale(.90); }
+      100%{ transform:translate(-50%,-50%) scale(1); }
     }
 
     /* Center text */
@@ -109,8 +107,8 @@
       position:absolute;
       left:50%;
       top:50%;
-      transform: translate(-50%,-52%) translateZ(90px);
-      z-index:30;
+      transform: translate(-50%,-52%);
+      z-index:7;
       pointer-events:none;
       text-align:center;
       width:min(90vw, 900px);
@@ -122,11 +120,10 @@
       will-change: transform, opacity;
     }
     @keyframes textIn{
-      from{ opacity:0; transform:translate(-50%,-54%) translateZ(90px) scale(.99); }
-      to  { opacity:1; transform:translate(-50%,-52%) translateZ(90px) scale(1); }
+      from{ opacity:0; transform:translate(-50%,-54%) scale(.99); }
+      to  { opacity:1; transform:translate(-50%,-52%) scale(1); }
     }
     #centerText{
-      display:inline-block;
       font-weight: 900;
       letter-spacing: .4px;
       line-height: 1.05;
@@ -137,7 +134,6 @@
         0 0 28px rgba(var(--core), .45),
         0 0 90px rgba(var(--core), .22);
       animation: neonBreath 1.75s ease-in-out infinite;
-      will-change: transform;
     }
     #subText{
       margin-top: 10px;
@@ -146,7 +142,6 @@
       color: rgba(var(--soft), .92);
       text-shadow: 0 0 22px rgba(var(--core), .22);
       letter-spacing: .22px;
-      opacity:1;
     }
     @keyframes neonBreath{
       0%{ transform:translateY(0) scale(1); filter:saturate(1.05); }
@@ -154,11 +149,7 @@
       100%{ transform:translateY(0) scale(1); filter:saturate(1.05); }
     }
 
-    /* Vignette (cute: nhẹ hơn) */
     #vignette{
-      pointer-events:none;
-      position:absolute; inset:-2px;
-      z-index:50;
       background: radial-gradient(circle at center,
         rgba(0,0,0,0) 52%,
         rgba(0,0,0,.14) 78%,
@@ -166,7 +157,19 @@
       mix-blend-mode: multiply;
     }
 
-    /* Hint */
+    #introFade{
+      position:fixed; inset:0;
+      z-index:200;
+      background:#000;
+      pointer-events:none;
+      animation:intro 2.1s cubic-bezier(.2,.02,.12,1) forwards;
+    }
+    @keyframes intro{
+      0%{ opacity:1; }
+      60%{ opacity:1; }
+      100%{ opacity:0; }
+    }
+
     #hint{
       position:fixed;
       left:50%;
@@ -183,20 +186,6 @@
       pointer-events:none;
     }
     @keyframes hintIn{ to{ opacity:1; } }
-
-    /* Intro overlay */
-    #introFade{
-      position:fixed; inset:0;
-      z-index:200;
-      background:#000;
-      pointer-events:none;
-      animation:intro 2.1s cubic-bezier(.2,.02,.12,1) forwards;
-    }
-    @keyframes intro{
-      0%{ opacity:1; }
-      60%{ opacity:1; }
-      100%{ opacity:0; }
-    }
   </style>
 </head>
 
@@ -224,9 +213,9 @@
   <div id="hint"></div>
 
 <script>
-/* =========================================================
-   0) STATE + TAP ANYWHERE
-========================================================= */
+/* =========================
+   0) STATE
+========================= */
 const MOODS = [
   { name:"Pink",   core:[234,128,176], soft:[255,220,238], bg1:"#180024" },
   { name:"Purple", core:[176,128,255], soft:[238,228,255], bg1:"#100026" },
@@ -246,8 +235,8 @@ const state = {
   reduce: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
 };
 
-// TIM TO HƠN ở đây:
-const HEART_SCALE = 1.18; // <-- tăng tim ~18% (bạn muốn to hơn xíu)
+// tim to hơn
+const HEART_SCALE = 1.18;
 
 function setCSSMood(m){
   document.documentElement.style.setProperty("--core", `${m.core[0]},${m.core[1]},${m.core[2]}`);
@@ -258,7 +247,6 @@ setCSSMood(MOODS[state.moodIdx]);
 
 const centerText = document.getElementById("centerText");
 const subText = document.getElementById("subText");
-
 function setPhrase(i){
   state.phraseIdx = (i + PHRASES.length) % PHRASES.length;
   centerText.textContent = PHRASES[state.phraseIdx].main;
@@ -274,24 +262,22 @@ function nextMood(){
 function nextPhrase(){ setPhrase(state.phraseIdx + 1); }
 
 let lastTap = 0;
-let cameraPop = 0;
 function handleTap(){
   const now = Date.now();
   if(now - lastTap < 320) return;
   lastTap = now;
   nextMood();
   nextPhrase();
-  cameraPop = 1;
 }
 document.addEventListener("pointerdown", (e)=>{ if(e.isPrimary !== false) handleTap(); }, {passive:true});
 document.addEventListener("touchstart", ()=>handleTap(), {passive:true});
 document.addEventListener("click", ()=>handleTap(), {passive:true});
 
-/* =========================================================
-   1) CUTE 3D CAMERA (nhẹ nhàng)
-========================================================= */
+/* =========================
+   1) SAFE 3D (no canvas scale)
+========================= */
 const scene = document.getElementById("scene");
-let camTX = 0, camTY = 0, camX = 0, camY = 0;
+let camTX=0, camTY=0, camX=0, camY=0;
 
 function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
 function lerp(a,b,t){ return a + (b-a)*t; }
@@ -312,26 +298,32 @@ window.addEventListener("deviceorientation", (e)=>{
 
 function loopCamera(){
   requestAnimationFrame(loopCamera);
-  camX = lerp(camX, camTX, 0.06);
-  camY = lerp(camY, camTY, 0.06);
+  camX = lerp(camX, camTX, 0.07);
+  camY = lerp(camY, camTY, 0.07);
 
-  cameraPop = lerp(cameraPop, 0, 0.08);
-  const popZ = 8 * cameraPop;
+  // rotate scene only (small)
+  const rotY = camX * 6.5;
+  const rotX = -camY * 5.5;
+  scene.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
 
-  // cute: xoay nhẹ hơn
-  const rotY = camX * 7;
-  const rotX = -camY * 6;
-  const transX = camX * -8;
-  const transY = camY * -8;
+  // parallax by translate (safe on mobile)
+  const neb = document.getElementById("bgNebula");
+  const stars = document.getElementById("bgStars");
+  const sp = document.getElementById("sparkle");
+  const glow = document.getElementById("centerGlow");
+  const txt = document.getElementById("centerTextWrap");
 
-  scene.style.transform =
-    `translate3d(${transX}px, ${transY}px, ${popZ}px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+  neb.style.transform   = `translate(${camX*-10}px, ${camY*-10}px)`;
+  stars.style.transform = `translate(${camX*-18}px, ${camY*-18}px)`;
+  sp.style.transform    = `translate(${camX*-12}px, ${camY*-12}px)`;
+  glow.style.transform  = `translate(calc(-50% + ${camX*10}px), calc(-50% + ${camY*10}px))`;
+  txt.style.transform   = `translate(calc(-50% + ${camX*7}px),  calc(-52% + ${camY*7}px))`;
 }
 loopCamera();
 
-/* =========================================================
-   2) NEBULA (mềm)
-========================================================= */
+/* =========================
+   2) NEBULA
+========================= */
 const nebCanvas = document.getElementById("bgNebula");
 const nctx = nebCanvas.getContext("2d");
 let nW=0, nH=0, ndpr=1, blobs=[];
@@ -391,9 +383,9 @@ function drawNebula(now){
 }
 requestAnimationFrame(drawNebula);
 
-/* =========================================================
-   3) STARS (cute: twinkle mềm)
-========================================================= */
+/* =========================
+   3) STARS
+========================= */
 const starCanvas = document.getElementById("bgStars");
 const sctx = starCanvas.getContext("2d");
 let starW=0, starH=0, sdpr=1, stars=[];
@@ -422,7 +414,6 @@ function loopStars(now){
   requestAnimationFrame(loopStars);
   const t = now/1000;
   sctx.clearRect(0,0,starW,starH);
-
   for(const st of stars){
     const tw = 0.60 + 0.40*Math.sin(t*st.tw + st.ph);
     const a = st.a*tw;
@@ -434,9 +425,9 @@ function loopStars(now){
 }
 requestAnimationFrame(loopStars);
 
-/* =========================================================
-   4) CUTE SPARKLE / BOKEH (lung linh)
-========================================================= */
+/* =========================
+   4) SPARKLE / BOKEH
+========================= */
 const spCanvas = document.getElementById("sparkle");
 const pctx = spCanvas.getContext("2d");
 let pW=0,pH=0,pdpr=1, bokeh=[];
@@ -464,7 +455,6 @@ resizeSparkle();
 function loopSparkle(now){
   requestAnimationFrame(loopSparkle);
   const t = now/1000;
-
   pctx.clearRect(0,0,pW,pH);
 
   for(const b of bokeh){
@@ -484,9 +474,9 @@ function loopSparkle(now){
 }
 requestAnimationFrame(loopSparkle);
 
-/* =========================================================
-   5) HEART PARTICLES (tim to hơn bằng HEART_SCALE)
-========================================================= */
+/* =========================
+   5) HEART PARTICLES (scaled)
+========================= */
 const settings = {
   particles: {
     length: state.reduce ? 900 : 1600,
@@ -574,7 +564,6 @@ class ParticlePool{
 }
 
 function pointOnHeart(t){
-  // tăng kích thước bằng HEART_SCALE
   return new Point(
     HEART_SCALE * (160*Math.pow(Math.sin(t),3)),
     HEART_SCALE * (130*Math.cos(t)-50*Math.cos(2*t)-20*Math.cos(3*t)-10*Math.cos(4*t)+25)
@@ -651,11 +640,12 @@ let heartImg = makeHeartImage();
   resize(); render();
 })(document.getElementById("pinkboard"));
 
-/* =========================================================
-   6) TEXT RING (đi theo tim – cũng to theo HEART_SCALE)
-========================================================= */
+/* =========================
+   6) TEXT RING
+========================= */
 const textCanvas = document.getElementById("layerText");
 const tctx = textCanvas.getContext("2d");
+
 function resizeText(){
   const dpr=devicePixelRatio||1;
   textCanvas.width=Math.floor(textCanvas.clientWidth*dpr);
@@ -719,12 +709,13 @@ function loopText(now){
 }
 requestAnimationFrame(loopText);
 
-/* =========================================================
+/* =========================
    7) GRAIN (very light)
-========================================================= */
+========================= */
 const grainCanvas = document.getElementById("grain");
 const gctx = grainCanvas.getContext("2d");
 let gW=0,gH=0,gdpr=1,grainData=null;
+
 function resizeGrain(){
   gdpr=devicePixelRatio||1;
   gW=innerWidth; gH=innerHeight;
@@ -735,17 +726,20 @@ function resizeGrain(){
 }
 addEventListener("resize", resizeGrain);
 resizeGrain();
+
 function loopGrain(){
   requestAnimationFrame(loopGrain);
   if(state.reduce) return;
+
   const data=grainData.data;
   for(let i=0;i<data.length;i+=4){
     const v=(Math.random()*255)|0;
-    data[i]=v; data[i+1]=v; data[i+2]=v; data[i+3]=12;
+    data[i]=v; data[i+1]=v; data[i+2]=v; data[i+3]=10;
   }
   const tile=document.createElement("canvas");
   tile.width=grainData.width; tile.height=grainData.height;
   tile.getContext("2d").putImageData(grainData,0,0);
+
   gctx.clearRect(0,0,gW,gH);
   gctx.drawImage(tile,0,0,gW,gH);
 }
