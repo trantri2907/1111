@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>I Love You</title>
+  <title>For You</title>
 
   <style>
     :root{
       --core: 234,128,176;
       --soft: 255,220,238;
-      --bg1: #12001e;
+      --bg1: #180024;
       --bg2: #000;
     }
 
@@ -23,11 +23,11 @@
       touch-action: manipulation;
     }
 
-    /* 3D stage */
+    /* 3D stage (cute: nhẹ hơn) */
     #stage{
       position:fixed;
       inset:0;
-      perspective: 900px;
+      perspective: 980px;
       perspective-origin: 50% 45%;
       overflow:hidden;
     }
@@ -39,58 +39,68 @@
       transform: translateZ(0);
     }
 
-    /* Layers */
     canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
-    #bgNebula{ pointer-events:none; opacity:1; }
-    #bgStars { pointer-events:none; opacity:1; }
-    #pinkboard{ pointer-events:none; }
-    #layerText{ pointer-events:none; }
-    #grain{ pointer-events:none; mix-blend-mode: overlay; opacity:.10; }
-    #vignette{ pointer-events:none; position:absolute; inset:-2px; z-index:50; }
+    #bgNebula{ pointer-events:none; opacity:1; transform: translateZ(-220px) scale(1.28); }
+    #bgStars { pointer-events:none; opacity:1; transform: translateZ(-140px) scale(1.16); }
+    #sparkle { pointer-events:none; opacity:.92; transform: translateZ(-40px) scale(1.05); }
+    #pinkboard{ pointer-events:none; z-index:20; }
+    #layerText{ pointer-events:none; transform: translateZ(70px); z-index:25; }
+    #grain{ pointer-events:none; mix-blend-mode: overlay; opacity:.08; transform: translateZ(120px); z-index:40; }
 
-    /* 3D depth by translateZ (fake depth) */
-    #bgNebula{ transform: translateZ(-220px) scale(1.28); }
-    #bgStars { transform: translateZ(-140px) scale(1.16); }
+    /* Cute overall soft glow */
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      pointer-events:none;
+      z-index:3;
+      background: radial-gradient(circle at 50% 45%,
+        rgba(var(--core), .14),
+        rgba(var(--core), .06) 45%,
+        rgba(0,0,0,0) 72%);
+      mix-blend-mode: screen;
+      opacity:.92;
+    }
+
+    /* Center glow (cute: mềm, sáng) */
     #centerGlow{
       position:absolute;
       left:50%; top:50%;
-      width:min(760px, 96vmin);
-      height:min(760px, 96vmin);
+      width:min(780px, 98vmin);
+      height:min(780px, 98vmin);
       transform: translate(-50%,-50%) translateZ(-30px);
       border-radius:999px;
       background: radial-gradient(circle at 50% 45%,
-        rgba(var(--core),.36),
-        rgba(var(--core),.14) 35%,
-        rgba(0,0,0,0) 72%);
-      filter: blur(12px);
+        rgba(var(--core),.30),
+        rgba(var(--core),.12) 36%,
+        rgba(0,0,0,0) 74%);
+      filter: blur(14px);
       opacity:1;
-      animation: glowPulse 3.0s ease-in-out infinite;
+      animation: glowPulse 3.4s ease-in-out infinite;
       will-change: transform, opacity;
       z-index:10;
       pointer-events:none;
     }
     @keyframes glowPulse{
-      0%{ opacity:.78; transform:translate(-50%,-50%) translateZ(-30px) scale(.98); }
-      50%{ opacity:1;   transform:translate(-50%,-50%) translateZ(-30px) scale(1.06); }
-      100%{ opacity:.78; transform:translate(-50%,-50%) translateZ(-30px) scale(.98); }
+      0%{ opacity:.78; transform:translate(-50%,-50%) translateZ(-30px) scale(.985); }
+      50%{ opacity:1;   transform:translate(-50%,-50%) translateZ(-30px) scale(1.05); }
+      100%{ opacity:.78; transform:translate(-50%,-50%) translateZ(-30px) scale(.985); }
     }
 
-    /* Heart beat */
+    /* Heart beat (cute: chậm + mềm) */
     #pinkboard{
       position:absolute;
       top:50%; left:50%;
       width:100vw; height:100vh;
       transform: translate(-50%,-50%) translateZ(40px);
       display:block;
-      filter: drop-shadow(0 0 30px rgba(var(--core), .50))
-              drop-shadow(0 0 90px rgba(var(--core), .24));
-      animation: beat 1.55s cubic-bezier(.32,.02,.2,1) infinite;
+      filter: drop-shadow(0 0 26px rgba(var(--core), .44))
+              drop-shadow(0 0 88px rgba(var(--core), .18));
+      animation: beat 1.75s cubic-bezier(.32,.02,.2,1) infinite;
       will-change: transform;
-      z-index:20;
     }
     @keyframes beat{
       0%  { transform:translate(-50%,-50%) translateZ(40px) scale(1); }
-      28% { transform:translate(-50%,-50%) translateZ(40px) scale(.88); }
+      30% { transform:translate(-50%,-50%) translateZ(40px) scale(.90); }
       100%{ transform:translate(-50%,-50%) translateZ(40px) scale(1); }
     }
 
@@ -104,58 +114,55 @@
       pointer-events:none;
       text-align:center;
       width:min(90vw, 900px);
-      filter: drop-shadow(0 0 28px rgba(var(--core), .55))
-              drop-shadow(0 0 110px rgba(var(--core), .22));
+      filter: drop-shadow(0 0 24px rgba(var(--core), .48))
+              drop-shadow(0 0 100px rgba(var(--core), .18));
       opacity:0;
       animation: textIn 2.0s ease forwards;
       animation-delay: .5s;
       will-change: transform, opacity;
     }
     @keyframes textIn{
-      from{ opacity:0; transform:translate(-50%,-54%) translateZ(90px) scale(.985); }
+      from{ opacity:0; transform:translate(-50%,-54%) translateZ(90px) scale(.99); }
       to  { opacity:1; transform:translate(-50%,-52%) translateZ(90px) scale(1); }
     }
     #centerText{
       display:inline-block;
       font-weight: 900;
-      letter-spacing: .5px;
+      letter-spacing: .4px;
       line-height: 1.05;
       font-size: clamp(34px, 6.2vw, 82px);
       color: rgba(255,255,255,.98);
       text-shadow:
         0 0 14px rgba(var(--soft), .55),
-        0 0 30px rgba(var(--core), .55),
-        0 0 100px rgba(var(--core), .30);
-      animation: neonBreath 1.55s ease-in-out infinite;
+        0 0 28px rgba(var(--core), .45),
+        0 0 90px rgba(var(--core), .22);
+      animation: neonBreath 1.75s ease-in-out infinite;
       will-change: transform;
     }
     #subText{
       margin-top: 10px;
       font-weight: 750;
       font-size: clamp(12px, 2vw, 18px);
-      color: rgba(var(--soft), .90);
-      text-shadow: 0 0 22px rgba(var(--core), .28);
-      letter-spacing: .25px;
+      color: rgba(var(--soft), .92);
+      text-shadow: 0 0 22px rgba(var(--core), .22);
+      letter-spacing: .22px;
       opacity:1;
     }
     @keyframes neonBreath{
       0%{ transform:translateY(0) scale(1); filter:saturate(1.05); }
-      30%{ transform:translateY(1px) scale(.986); filter:saturate(1.25); }
+      30%{ transform:translateY(1px) scale(.99); filter:saturate(1.18); }
       100%{ transform:translateY(0) scale(1); filter:saturate(1.05); }
     }
 
-    /* Text ring canvas */
-    #layerText{ transform: translateZ(70px); z-index:25; }
-
-    /* Grain */
-    #grain{ transform: translateZ(120px); z-index:40; }
-
-    /* Vignette */
+    /* Vignette (cute: nhẹ hơn) */
     #vignette{
+      pointer-events:none;
+      position:absolute; inset:-2px;
+      z-index:50;
       background: radial-gradient(circle at center,
-        rgba(0,0,0,0) 46%,
-        rgba(0,0,0,.18) 76%,
-        rgba(0,0,0,.44) 100%);
+        rgba(0,0,0,0) 52%,
+        rgba(0,0,0,.14) 78%,
+        rgba(0,0,0,.34) 100%);
       mix-blend-mode: multiply;
     }
 
@@ -168,7 +175,7 @@
       z-index:100;
       color: rgba(255,255,255,.62);
       font-size: 12px;
-      text-shadow: 0 0 18px rgba(var(--core), .22);
+      text-shadow: 0 0 18px rgba(var(--core), .20);
       user-select:none;
       opacity:0;
       animation: hintIn 1.6s ease forwards;
@@ -198,6 +205,7 @@
     <div id="scene">
       <canvas id="bgNebula"></canvas>
       <canvas id="bgStars"></canvas>
+      <canvas id="sparkle"></canvas>
       <div id="centerGlow"></div>
       <canvas id="pinkboard"></canvas>
       <canvas id="layerText"></canvas>
@@ -220,24 +228,26 @@
    0) STATE + TAP ANYWHERE
 ========================================================= */
 const MOODS = [
-  { name:"Pink",   core:[234,128,176], soft:[255,220,238], bg1:"#12001e" },
-  { name:"Purple", core:[176,128,255], soft:[235,220,255], bg1:"#0c0020" },
-  { name:"Aqua",   core:[ 90,220,210], soft:[210,255,250], bg1:"#00161d" },
+  { name:"Pink",   core:[234,128,176], soft:[255,220,238], bg1:"#180024" },
+  { name:"Purple", core:[176,128,255], soft:[238,228,255], bg1:"#100026" },
+  { name:"Aqua",   core:[ 90,220,210], soft:[220,255,250], bg1:"#001a22" },
 ];
 
 const PHRASES = [
   { main:"Anh xin lỗi",   sub:"Mở tim ra, cho anh một cơ hội nhé." },
-  { main:"Anh thương em", sub:"Không phải nhất thời, là thật lòng." },
-  { main:"Anh nhớ em",    sub:"Nhớ hơn cả những vì sao trên trời." },
-  { main:"I Love You",    sub:"Vì em là điều đẹp nhất." },
+  { main:"Anh thương em", sub:"Nhẹ nhàng thôi, nhưng là thật lòng." },
+  { main:"Anh nhớ em",    sub:"Nhớ như một thói quen dễ thương." },
+  { main:"I Love You",    sub:"Lung linh như một giấc mơ." },
 ];
 
 const state = {
   moodIdx: 0,
   phraseIdx: 0,
-  shooters: true,
   reduce: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
 };
+
+// TIM TO HƠN ở đây:
+const HEART_SCALE = 1.18; // <-- tăng tim ~18% (bạn muốn to hơn xíu)
 
 function setCSSMood(m){
   document.documentElement.style.setProperty("--core", `${m.core[0]},${m.core[1]},${m.core[2]}`);
@@ -261,74 +271,58 @@ function nextMood(){
   setCSSMood(MOODS[state.moodIdx]);
   heartImg = makeHeartImage();
 }
-function nextPhrase(){
-  setPhrase(state.phraseIdx + 1);
-}
+function nextPhrase(){ setPhrase(state.phraseIdx + 1); }
 
 let lastTap = 0;
+let cameraPop = 0;
 function handleTap(){
   const now = Date.now();
   if(now - lastTap < 320) return;
   lastTap = now;
   nextMood();
   nextPhrase();
-
-  // “pop” nhẹ cho 3D camera
   cameraPop = 1;
 }
-
 document.addEventListener("pointerdown", (e)=>{ if(e.isPrimary !== false) handleTap(); }, {passive:true});
 document.addEventListener("touchstart", ()=>handleTap(), {passive:true});
 document.addEventListener("click", ()=>handleTap(), {passive:true});
 
 /* =========================================================
-   1) TRUE 3D CAMERA TILT (mouse + device orientation)
+   1) CUTE 3D CAMERA (nhẹ nhàng)
 ========================================================= */
 const scene = document.getElementById("scene");
-
-let camTX = 0, camTY = 0;     // target [-1..1]
-let camX = 0, camY = 0;       // smoothed
-let cameraPop = 0;
+let camTX = 0, camTY = 0, camX = 0, camY = 0;
 
 function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
 function lerp(a,b,t){ return a + (b-a)*t; }
 
-// mouse
 window.addEventListener("mousemove", (e)=>{
   const cx = innerWidth/2, cy = innerHeight/2;
   camTX = clamp((e.clientX - cx) / cx, -1, 1);
   camTY = clamp((e.clientY - cy) / cy, -1, 1);
 }, {passive:true});
 
-// device orientation (mobile)
-let gotOrient = false;
 window.addEventListener("deviceorientation", (e)=>{
-  // gamma: left/right, beta: front/back
-  if(e && (e.gamma != null || e.beta != null)){
-    gotOrient = true;
-    const gx = clamp((e.gamma || 0) / 25, -1, 1);
-    const gy = clamp((e.beta  || 0)  / 35, -1, 1);
-    // blend with current target
-    camTX = lerp(camTX, gx, 0.35);
-    camTY = lerp(camTY, gy, 0.35);
-  }
+  if(!e) return;
+  const gx = clamp((e.gamma || 0) / 30, -1, 1);
+  const gy = clamp((e.beta  || 0)  / 45, -1, 1);
+  camTX = lerp(camTX, gx, 0.35);
+  camTY = lerp(camTY, gy, 0.35);
 }, true);
 
 function loopCamera(){
   requestAnimationFrame(loopCamera);
-  // smooth
   camX = lerp(camX, camTX, 0.06);
   camY = lerp(camY, camTY, 0.06);
 
-  // subtle “pop” on tap
   cameraPop = lerp(cameraPop, 0, 0.08);
-  const popZ = 10 * cameraPop;
+  const popZ = 8 * cameraPop;
 
-  // rotations (deg)
-  const rotY = camX * 10;          // left-right
-  const rotX = -camY * 8;          // up-down
-  const transX = camX * -10;
-  const transY = camY * -10;
+  // cute: xoay nhẹ hơn
+  const rotY = camX * 7;
+  const rotX = -camY * 6;
+  const transX = camX * -8;
+  const transY = camY * -8;
 
   scene.style.transform =
     `translate3d(${transX}px, ${transY}px, ${popZ}px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
@@ -336,40 +330,38 @@ function loopCamera(){
 loopCamera();
 
 /* =========================================================
-   2) NEBULA (procedural)
+   2) NEBULA (mềm)
 ========================================================= */
 const nebCanvas = document.getElementById("bgNebula");
 const nctx = nebCanvas.getContext("2d");
-let nW=0, nH=0, ndpr=1;
-let blobs = [];
+let nW=0, nH=0, ndpr=1, blobs=[];
 
 function resizeNebula(){
-  ndpr = window.devicePixelRatio || 1;
-  nW = window.innerWidth; nH = window.innerHeight;
+  ndpr = devicePixelRatio || 1;
+  nW = innerWidth; nH = innerHeight;
   nebCanvas.width = Math.floor(nW*ndpr);
   nebCanvas.height = Math.floor(nH*ndpr);
   nctx.setTransform(ndpr,0,0,ndpr,0,0);
 
-  const count = state.reduce ? 6 : 11;
+  const count = state.reduce ? 6 : 10;
   blobs = Array.from({length: count}, ()=>({
     x: Math.random()*nW,
     y: Math.random()*nH,
-    r: Math.min(nW,nH)*(0.20 + Math.random()*0.30),
-    dx:(-0.5 + Math.random())*0.14,
-    dy:(-0.5 + Math.random())*0.14,
+    r: Math.min(nW,nH)*(0.22 + Math.random()*0.30),
+    dx:(-0.5 + Math.random())*0.10,
+    dy:(-0.5 + Math.random())*0.10,
     p: Math.random()*Math.PI*2
   }));
 }
-window.addEventListener("resize", resizeNebula);
+addEventListener("resize", resizeNebula);
 resizeNebula();
 
 function drawNebula(now){
   requestAnimationFrame(drawNebula);
   const t = now/1000;
-
   nctx.clearRect(0,0,nW,nH);
 
-  const base = nctx.createRadialGradient(nW*0.5, nH*0.42, 10, nW*0.5, nH*0.42, Math.max(nW,nH)*0.75);
+  const base = nctx.createRadialGradient(nW*0.5, nH*0.42, 10, nW*0.5, nH*0.42, Math.max(nW,nH)*0.8);
   base.addColorStop(0, `rgba(var(--core), .10)`);
   base.addColorStop(0.55, `rgba(var(--core), .03)`);
   base.addColorStop(1, `rgba(0,0,0,0)`);
@@ -384,11 +376,11 @@ function drawNebula(now){
     if(b.y < -b.r) b.y = nH + b.r;
     if(b.y > nH + b.r) b.y = -b.r;
 
-    const wob = 0.09*Math.sin(t*0.8 + b.p);
+    const wob = 0.08*Math.sin(t*0.75 + b.p);
     const rr = b.r*(1+wob);
 
-    const g = nctx.createRadialGradient(b.x, b.y, rr*0.06, b.x, b.y, rr);
-    g.addColorStop(0, `rgba(var(--core), ${state.reduce ? 0.12 : 0.16})`);
+    const g = nctx.createRadialGradient(b.x, b.y, rr*0.07, b.x, b.y, rr);
+    g.addColorStop(0, `rgba(var(--core), ${state.reduce ? 0.11 : 0.15})`);
     g.addColorStop(0.45, `rgba(var(--core), ${state.reduce ? 0.05 : 0.08})`);
     g.addColorStop(1, `rgba(0,0,0,0)`);
     nctx.fillStyle = g;
@@ -400,141 +392,100 @@ function drawNebula(now){
 requestAnimationFrame(drawNebula);
 
 /* =========================================================
-   3) 3D STARFIELD (fake 3D projection)
+   3) STARS (cute: twinkle mềm)
 ========================================================= */
 const starCanvas = document.getElementById("bgStars");
 const sctx = starCanvas.getContext("2d");
-let starW=0, starH=0, sdpr=1;
-
-let stars3D = [];
-let shooters = [];
-const FOV = 500; // perspective
+let starW=0, starH=0, sdpr=1, stars=[];
 
 function resizeStars(){
-  sdpr = window.devicePixelRatio || 1;
+  sdpr = devicePixelRatio || 1;
   starW = innerWidth; starH = innerHeight;
   starCanvas.width = Math.floor(starW*sdpr);
   starCanvas.height = Math.floor(starH*sdpr);
   sctx.setTransform(sdpr,0,0,sdpr,0,0);
 
-  const count = state.reduce ? 520 : 900;
-  stars3D = Array.from({length: count}, ()=>({
-    x: (Math.random()-0.5)*starW*2.0,
-    y: (Math.random()-0.5)*starH*2.0,
-    z: Math.random()*1200 + 80, // depth
-    r: 0.6 + Math.random()*1.8,
-    a: 0.12 + Math.random()*0.75,
-    tw: 0.8 + Math.random()*2.4,
+  const count = state.reduce ? 180 : 260;
+  stars = Array.from({length: count}, ()=>({
+    x: Math.random()*starW,
+    y: Math.random()*starH,
+    r: 0.6 + Math.random()*2.0,
+    a: 0.18 + Math.random()*0.65,
+    tw: 0.6 + Math.random()*1.8,
     ph: Math.random()*Math.PI*2
   }));
 }
-window.addEventListener("resize", resizeStars);
+addEventListener("resize", resizeStars);
 resizeStars();
-
-function spawnShooter(){
-  if(!state.shooters) return;
-  const y = Math.random()*starH*0.55;
-  const x = -120;
-  const v = 1400 + Math.random()*900;
-  const len = 360 + Math.random()*520;
-  const ang = (Math.random()*0.16 + 0.08) * Math.PI;
-  shooters.push({ x,y, vx:Math.cos(ang)*v, vy:Math.sin(ang)*v, len, life:0, ttl:0.8+Math.random()*0.35 });
-}
-let nextShooter = performance.now() + 900 + Math.random()*1200;
 
 function loopStars(now){
   requestAnimationFrame(loopStars);
   const t = now/1000;
-
   sctx.clearRect(0,0,starW,starH);
 
-  // camera rotates slightly with camX/camY to enhance 3D
-  const yaw = camX * 0.32;
-  const pitch = camY * 0.25;
-  const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
-  const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
-
-  // move stars forward for subtle motion
-  const speed = state.reduce ? 18 : 28; // z speed
-  for(const st of stars3D){
-    st.z -= speed * (1/60);
-    if(st.z < 40){
-      st.z = 1280;
-      st.x = (Math.random()-0.5)*starW*2.0;
-      st.y = (Math.random()-0.5)*starH*2.0;
-    }
-
-    // rotate in 3D
-    let x = st.x, y = st.y, z = st.z;
-
-    // yaw (Y axis): x/z
-    let x1 = x*cosY - z*sinY;
-    let z1 = x*sinY + z*cosY;
-
-    // pitch (X axis): y/z
-    let y1 = y*cosP - z1*sinP;
-    let z2 = y*sinP + z1*cosP;
-
-    // project
-    const k = FOV / (FOV + z2);
-    const sx = starW/2 + x1*k;
-    const sy = starH/2 + y1*k;
-
-    if(sx < -50 || sx > starW+50 || sy < -50 || sy > starH+50) continue;
-
-    const tw = 0.55 + 0.45*Math.sin(t*st.tw + st.ph);
-    const a = st.a * tw;
-    const rr = st.r * k;
-
-    sctx.fillStyle = `rgba(var(--soft), ${(a).toFixed(3)})`;
+  for(const st of stars){
+    const tw = 0.60 + 0.40*Math.sin(t*st.tw + st.ph);
+    const a = st.a*tw;
+    sctx.fillStyle = `rgba(var(--soft),${a.toFixed(3)})`;
     sctx.beginPath();
-    sctx.arc(sx, sy, rr, 0, Math.PI*2);
+    sctx.arc(st.x, st.y, st.r, 0, Math.PI*2);
     sctx.fill();
-  }
-
-  // shooting stars
-  const dt = state.reduce ? 1/70 : 1/60;
-  for(let i=shooters.length-1;i>=0;i--){
-    const sh = shooters[i];
-    sh.life += dt;
-    sh.x += sh.vx*dt;
-    sh.y += sh.vy*dt;
-
-    const k = Math.max(0, 1 - sh.life/sh.ttl);
-    const tailX = sh.x - (sh.vx/1500)*sh.len;
-    const tailY = sh.y - (sh.vy/1500)*sh.len;
-
-    const grad = sctx.createLinearGradient(tailX, tailY, sh.x, sh.y);
-    grad.addColorStop(0, `rgba(var(--soft),0)`);
-    grad.addColorStop(0.55, `rgba(var(--soft),${(0.55*k).toFixed(3)})`);
-    grad.addColorStop(1, `rgba(var(--soft),${(1.0*k).toFixed(3)})`);
-
-    sctx.strokeStyle = grad;
-    sctx.lineWidth = 3.0;
-    sctx.beginPath();
-    sctx.moveTo(tailX, tailY);
-    sctx.lineTo(sh.x, sh.y);
-    sctx.stroke();
-
-    sctx.fillStyle = `rgba(255,255,255,${(0.85*k).toFixed(3)})`;
-    sctx.beginPath();
-    sctx.arc(sh.x, sh.y, 3.0, 0, Math.PI*2);
-    sctx.fill();
-
-    if(sh.life > sh.ttl || sh.x > starW+260 || sh.y > starH+260){
-      shooters.splice(i,1);
-    }
-  }
-
-  if(now > nextShooter){
-    spawnShooter();
-    nextShooter = now + (state.reduce ? (1600 + Math.random()*3200) : (900 + Math.random()*1900));
   }
 }
 requestAnimationFrame(loopStars);
 
 /* =========================================================
-   4) HEART PARTICLES (bloom)
+   4) CUTE SPARKLE / BOKEH (lung linh)
+========================================================= */
+const spCanvas = document.getElementById("sparkle");
+const pctx = spCanvas.getContext("2d");
+let pW=0,pH=0,pdpr=1, bokeh=[];
+
+function resizeSparkle(){
+  pdpr = devicePixelRatio || 1;
+  pW = innerWidth; pH = innerHeight;
+  spCanvas.width = Math.floor(pW*pdpr);
+  spCanvas.height = Math.floor(pH*pdpr);
+  pctx.setTransform(pdpr,0,0,pdpr,0,0);
+
+  const n = state.reduce ? 18 : 28;
+  bokeh = Array.from({length:n}, ()=>({
+    x: Math.random()*pW,
+    y: Math.random()*pH,
+    r: 18 + Math.random()*46,
+    a: 0.06 + Math.random()*0.10,
+    sp: 0.15 + Math.random()*0.35,
+    ph: Math.random()*Math.PI*2
+  }));
+}
+addEventListener("resize", resizeSparkle);
+resizeSparkle();
+
+function loopSparkle(now){
+  requestAnimationFrame(loopSparkle);
+  const t = now/1000;
+
+  pctx.clearRect(0,0,pW,pH);
+
+  for(const b of bokeh){
+    const tw = 0.60 + 0.40*Math.sin(t*b.sp + b.ph);
+    const a  = b.a * tw;
+    const x  = b.x + Math.sin(t*0.12 + b.ph)*10;
+    const y  = b.y + Math.cos(t*0.10 + b.ph)*8;
+
+    const g = pctx.createRadialGradient(x,y,0, x,y, b.r);
+    g.addColorStop(0, `rgba(var(--soft),${(a*1.2).toFixed(3)})`);
+    g.addColorStop(1, `rgba(var(--soft),0)`);
+    pctx.fillStyle = g;
+    pctx.beginPath();
+    pctx.arc(x,y,b.r,0,Math.PI*2);
+    pctx.fill();
+  }
+}
+requestAnimationFrame(loopSparkle);
+
+/* =========================================================
+   5) HEART PARTICLES (tim to hơn bằng HEART_SCALE)
 ========================================================= */
 const settings = {
   particles: {
@@ -623,9 +574,10 @@ class ParticlePool{
 }
 
 function pointOnHeart(t){
+  // tăng kích thước bằng HEART_SCALE
   return new Point(
-    160*Math.pow(Math.sin(t),3),
-    130*Math.cos(t)-50*Math.cos(2*t)-20*Math.cos(3*t)-10*Math.cos(4*t)+25
+    HEART_SCALE * (160*Math.pow(Math.sin(t),3)),
+    HEART_SCALE * (130*Math.cos(t)-50*Math.cos(2*t)-20*Math.cos(3*t)-10*Math.cos(4*t)+25)
   );
 }
 
@@ -635,8 +587,8 @@ function makeHeartImage(){
 
   function to(t){
     const p=pointOnHeart(t);
-    p.x = settings.particles.size/3 + (p.x*settings.particles.size)/550;
-    p.y = settings.particles.size/3 - (p.y*settings.particles.size)/550;
+    p.x = settings.particles.size/3 + (p.x*settings.particles.size)/650;
+    p.y = settings.particles.size/3 - (p.y*settings.particles.size)/650;
     return p;
   }
 
@@ -665,7 +617,7 @@ let heartImg = makeHeartImage();
   let time=0;
 
   function resize(){
-    const dpr=window.devicePixelRatio||1;
+    const dpr=devicePixelRatio||1;
     canvas.width=Math.floor(canvas.clientWidth*dpr);
     canvas.height=Math.floor(canvas.clientHeight*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -679,8 +631,8 @@ let heartImg = makeHeartImage();
     ctx.clearRect(0,0,canvas.clientWidth,canvas.clientHeight);
 
     ctx.globalCompositeOperation = "lighter";
-    ctx.shadowColor = `rgba(var(--core),0.42)`;
-    ctx.shadowBlur  = state.reduce ? 14 : 26;
+    ctx.shadowColor = `rgba(var(--core),0.38)`;
+    ctx.shadowBlur  = state.reduce ? 14 : 24;
 
     const amount = rate*dt;
     for(let i=0;i<amount;i++){
@@ -695,34 +647,33 @@ let heartImg = makeHeartImage();
     ctx.globalCompositeOperation = "source-over";
   }
 
-  window.addEventListener("resize", resize);
+  addEventListener("resize", resize);
   resize(); render();
 })(document.getElementById("pinkboard"));
 
 /* =========================================================
-   5) TEXT RING
+   6) TEXT RING (đi theo tim – cũng to theo HEART_SCALE)
 ========================================================= */
 const textCanvas = document.getElementById("layerText");
 const tctx = textCanvas.getContext("2d");
-
 function resizeText(){
-  const dpr=window.devicePixelRatio||1;
+  const dpr=devicePixelRatio||1;
   textCanvas.width=Math.floor(textCanvas.clientWidth*dpr);
   textCanvas.height=Math.floor(textCanvas.clientHeight*dpr);
   tctx.setTransform(dpr,0,0,dpr,0,0);
 }
-window.addEventListener("resize", resizeText);
+addEventListener("resize", resizeText);
 resizeText();
 
 const TEXT_COUNT = state.reduce ? 30 : 46;
 const TEXT_SIZE = 13;
-const TEXT_ALPHA = 0.26;
-const TEXT_SPEED = 0.34;
+const TEXT_ALPHA = 0.24;
+const TEXT_SPEED = 0.30;
 
 function heartXY(t){
   return {
-    x: 160*Math.pow(Math.sin(t),3),
-    y: 130*Math.cos(t)-50*Math.cos(2*t)-20*Math.cos(3*t)-10*Math.cos(4*t)+25
+    x: HEART_SCALE * (160*Math.pow(Math.sin(t),3)),
+    y: HEART_SCALE * (130*Math.cos(t)-50*Math.cos(2*t)-20*Math.cos(3*t)-10*Math.cos(4*t)+25)
   };
 }
 const textDots = Array.from({length: TEXT_COUNT}, (_,i)=>({
@@ -732,9 +683,7 @@ const textDots = Array.from({length: TEXT_COUNT}, (_,i)=>({
 
 function loopText(now){
   requestAnimationFrame(loopText);
-  const w=window.innerWidth, h=window.innerHeight;
-  const cx=w/2, cy=h/2;
-  const t=now/1000;
+  const w=innerWidth, h=innerHeight, cx=w/2, cy=h/2, t=now/1000;
 
   tctx.clearRect(0,0,w,h);
 
@@ -745,8 +694,8 @@ function loopText(now){
   tctx.textBaseline="middle";
   tctx.font = `900 ${TEXT_SIZE}px system-ui, -apple-system, Segoe UI, Roboto, Arial`;
 
-  const glow = (state.reduce ? 12 : 16) + (state.reduce ? 7 : 11)*(0.5 + 0.5*Math.sin(t*1.15));
-  tctx.shadowColor = `rgba(var(--core),.60)`;
+  const glow = (state.reduce ? 12 : 16) + (state.reduce ? 6 : 10)*(0.5 + 0.5*Math.sin(t*1.05));
+  tctx.shadowColor = `rgba(var(--core),.55)`;
   tctx.shadowBlur = glow;
 
   for(const p of textDots){
@@ -754,57 +703,51 @@ function loopText(now){
     const theta = p.u - Math.PI;
     const hp = heartXY(theta);
 
-    const wob = (state.reduce ? 2.0 : 3.2)*Math.sin(t*1.05 + p.phase);
+    const wob = (state.reduce ? 1.8 : 2.6)*Math.sin(t*0.95 + p.phase);
     const x = cx + hp.x*sx + wob*Math.cos(theta + Math.PI/2);
     const y = cy - hp.y*sy + wob*Math.sin(theta + Math.PI/2);
 
     const depth = (Math.sin(theta)+1)/2;
-    const a = Math.min(0.45, TEXT_ALPHA*(0.75 + depth*0.75));
+    const a = Math.min(0.40, TEXT_ALPHA*(0.75 + depth*0.75));
 
     tctx.fillStyle = `rgba(var(--soft),${a.toFixed(3)})`;
     const ringText = PHRASES[state.phraseIdx].main;
     tctx.fillText(ringText, x, y);
-    tctx.fillText(ringText, x+0.45, y+0.45);
+    tctx.fillText(ringText, x+0.35, y+0.35);
   }
   tctx.shadowBlur = 0;
 }
 requestAnimationFrame(loopText);
 
 /* =========================================================
-   6) FILM GRAIN (light)
+   7) GRAIN (very light)
 ========================================================= */
 const grainCanvas = document.getElementById("grain");
 const gctx = grainCanvas.getContext("2d");
-let gW=0, gH=0, gdpr=1, grainData=null;
-
+let gW=0,gH=0,gdpr=1,grainData=null;
 function resizeGrain(){
-  gdpr = window.devicePixelRatio || 1;
-  gW = window.innerWidth; gH = window.innerHeight;
-  grainCanvas.width = Math.floor(gW*gdpr);
-  grainCanvas.height = Math.floor(gH*gdpr);
+  gdpr=devicePixelRatio||1;
+  gW=innerWidth; gH=innerHeight;
+  grainCanvas.width=Math.floor(gW*gdpr);
+  grainCanvas.height=Math.floor(gH*gdpr);
   gctx.setTransform(gdpr,0,0,gdpr,0,0);
-  grainData = gctx.createImageData(200, 200);
+  grainData=gctx.createImageData(180,180);
 }
-window.addEventListener("resize", resizeGrain);
+addEventListener("resize", resizeGrain);
 resizeGrain();
-
 function loopGrain(){
   requestAnimationFrame(loopGrain);
   if(state.reduce) return;
-
-  const data = grainData.data;
+  const data=grainData.data;
   for(let i=0;i<data.length;i+=4){
-    const v = (Math.random()*255)|0;
-    data[i]=v; data[i+1]=v; data[i+2]=v; data[i+3]=16;
+    const v=(Math.random()*255)|0;
+    data[i]=v; data[i+1]=v; data[i+2]=v; data[i+3]=12;
   }
-
-  const tile = document.createElement("canvas");
-  tile.width = grainData.width;
-  tile.height = grainData.height;
-  tile.getContext("2d").putImageData(grainData, 0, 0);
-
+  const tile=document.createElement("canvas");
+  tile.width=grainData.width; tile.height=grainData.height;
+  tile.getContext("2d").putImageData(grainData,0,0);
   gctx.clearRect(0,0,gW,gH);
-  gctx.drawImage(tile, 0, 0, gW, gH);
+  gctx.drawImage(tile,0,0,gW,gH);
 }
 requestAnimationFrame(loopGrain);
 </script>
